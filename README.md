@@ -11,6 +11,9 @@ DeepSeek / GLM 等模型接进 **magpie**，provider id 为 `deveco`。
 
 ## 安装
 
+先按 [DevEco CLI 安装与登录指南](docs/devecocli-setup.md) 安装 `devecocli` 并完成华为账号登录、同步凭据；
+本插件复用该登录态，不会自己弹浏览器。
+
 ```sh
 cd magpie-deveco-local
 magpie plugin add "$PWD"
@@ -40,6 +43,9 @@ DevEco CLI 的登录凭据是加密的，插件按 DevEco CLI 自己的 `LocalCr
 
 拿到 JWT 后，插件用 DevEco Code 自己的 `authrouter/auth/api/jwToken/check` 换取 30 分钟有效的 access token，
 并把它作为 magpie 的 `refresh` 凭据；magpie 会在到期前 5 分钟自动续期。插件不会修改 DevEco CLI 的任何文件。
+
+CLI 写出的凭据在 `~/.config/deveco-cli/`，与本插件读取的 `~/.config/deveco/` 路径不同，需要复制一次；
+具体命令见 [DevEco CLI 安装与登录指南](docs/devecocli-setup.md) 第 3 节。
 
 前提与 DevEco Code 相同：中国大陆华为账号、已完成实名认证、已同意 DevEco Code 的产品协议，并且不在欧洲时区使用。
 
